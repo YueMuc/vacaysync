@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Datenschutz – VacaySync</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="legal.css">
+</head>
+<body>
+<main>
+  <a class="brand" href="./"><img src="favicon.svg" width="28" height="28" alt=""><span>Vacay<b>Sync</b></span></a>
+  <h1>Datenschutzerklärung</h1>
+  <div class="card">
+    <p><strong>Kurz gesagt:</strong> VacaySync speichert nur, was du selbst einträgst, damit ihr euren Urlaub gemeinsam abstimmen könnt. Wer einen Plan anlegt, gibt eine E-Mail-Adresse an; wer sich selbst einträgt, kann das freiwillig tun. Die Adresse wird verschlüsselt gespeichert und nur genutzt, um dir deinen persönlichen Link zu schicken. Es gibt keine Cookies, kein Tracking, keine Werbung und keine eingebundenen Dienste Dritter.</p>
+
+    <h2>1. Verantwortlich</h2>
+    <p>Yue Jagoda, Am Däferberg 4, 89368 Winterbach<br>E-Mail: <a href="mailto:kontakt@vacaysync.de">kontakt@vacaysync.de</a></p>
+
+    <h2>2. Hosting und Server-Logdateien</h2>
+    <p>Die Website wird bei der IONOS SE, Elgendorfer Str. 57, 56410 Montabaur, gehostet. Beim Aufruf der Seiten verarbeitet der Server technisch notwendige Daten: IP-Adresse, Datum und Uhrzeit, aufgerufene Adresse, übertragene Datenmenge sowie Browser und Betriebssystem. Das dient dem sicheren und stabilen Betrieb der Website (Art. 6 Abs. 1 lit. f DSGVO). Die Logdateien werden von IONOS nur für einen begrenzten Zeitraum gespeichert und nicht mit anderen Daten zusammengeführt. IONOS verarbeitet diese Daten in meinem Auftrag.</p>
+
+    <h2>3. Daten in den Urlaubsplänen</h2>
+    <p>Wenn du einen Plan anlegst oder dich einträgst, werden gespeichert:</p>
+    <ul>
+      <li>der Name, den du angibst (ein Spitzname genügt),</li>
+      <li>dein Bundesland (für Feiertage und Schulferien),</li>
+      <li>deine Urlaubszeiträume und ob du mit dem Eintragen fertig bist,</li>
+      <li>deine E-Mail-Adresse, verschlüsselt, und eine Prüfsumme davon (siehe Abschnitt 5),</li>
+      <li>falls du einen Freischalt-Code einlöst: dass dein Zugang freigeschaltet ist (eine Prüfsumme des Codes und der Zeitpunkt),</li>
+      <li>bei Plänen: Name, Jahr, Regeln, Fristen, Sperrtage und eigene Ferien.</li>
+    </ul>
+    <p>Du kannst auch andere Personen eintragen, die selbst keinen Zugang nutzen. Dann speicherst du deren Namen, Bundesland und Urlaubszeiträume. Bitte tu das nur, wenn die Person einverstanden ist.</p>
+    <p>Zweck ist die gemeinsame Urlaubsplanung (Art. 6 Abs. 1 lit. b und f DSGVO). Die Daten liegen in einer Datenbank auf dem Webspace bei IONOS. Sichtbar sind sie für alle, die den Link zum jeweiligen Plan haben. Die Pläne sind nicht öffentlich auffindbar.</p>
+
+    <h2>4. Speicher im Browser</h2>
+    <p>VacaySync legt im lokalen Speicher deines Browsers (localStorage) eine zufällige Kennung mit einem geheimen Schlüssel ab. Daran erkennt der Server, dass Einträge von dir stammen und nur du sie ändern darfst. Außerdem merkt sich der Browser, welche Pläne du geöffnet hast. Diese Speicherung ist für die von dir gewünschte Funktion unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Sie enthält keine Daten zu deinem Verhalten und wird nicht an Dritte weitergegeben. Du kannst sie jederzeit über die Browser-Einstellungen löschen.</p>
+    <p>Damit du nach dem Löschen oder auf einem anderen Gerät weitermachen kannst, gibt es drei Wege: einen Anmeldelink per E-Mail (Abschnitt 5), einen persönlichen Zugangslink oder die Freigabe durch die Person, die den Plan angelegt hat. Der Zugangslink enthält deine Kennung und den Schlüssel im Teil hinter dem „#“, der nicht an den Server übertragen wird. Schickst du ihn dir über „Mir per E-Mail schicken“, geschieht das über dein eigenes Mailprogramm.</p>
+    <p>Meldest du dich mit einem Anmeldelink aus der E-Mail an, bekommt dieser Browser einen eigenen geheimen Schlüssel. Auf dem Server liegt davon nur eine Prüfsumme. Andere Geräte, auf denen du angemeldet bist, bleiben angemeldet.</p>
+
+    <h2>5. E-Mail-Adresse und Anmeldelinks</h2>
+    <p>Wer einen Plan anlegt, gibt eine E-Mail-Adresse an, sonst wäre der Admin-Zugang verloren, sobald die Daten im Browser gelöscht werden. Wer sich selbst in einen Plan einträgt, kann eine Adresse angeben, muss aber nicht; ohne Adresse bekommst du deinen persönlichen Link nur von der Person, die den Plan angelegt hat. Wer einen Plan anlegt, gibt außerdem einen Namen an, der in der Liste als „Erstellt von …“ steht. Unter „Konto &amp; Daten“ siehst, änderst und entfernst du deine Adresse jederzeit.</p>
+    <ul>
+      <li><strong>Was gespeichert wird:</strong> Die Adresse verschlüsselt (AES-256-GCM) und eine Prüfsumme davon (HMAC-SHA256), jeweils mit einem geheimen Schlüssel, der nur auf dem Server liegt, zusammen mit deiner zufälligen Kennung. Über die Prüfsumme findet der Server deinen Zugang, wenn du deine Adresse eingibst; die verschlüsselte Adresse braucht er, um dir einen Link zu schicken, ohne dass du sie erneut eingibst. Sehen kannst nur du sie, in deiner eigenen Ansicht. Die Person, die den Plan angelegt hat, sieht sie nicht, sondern nur, dass eine Adresse hinterlegt ist.</li>
+      <li><strong>Wofür:</strong> Ausschließlich, um dir deinen Link zu schicken: direkt nach dem Hinterlegen, wenn du über „Link per E-Mail neu anfordern“ deine Adresse eingibst, und wenn die Person, die den Plan angelegt hat, dir deinen Link per Knopfdruck noch einmal schickt. Es gibt keinen Newsletter und keine Werbung.</li>
+      <li><strong>Anmeldelinks:</strong> Ein Link gilt 7 Tage und nur einmal. Auf dem Server liegt nur eine Prüfsumme des Links.</li>
+      <li><strong>Missbrauchsschutz:</strong> Um massenhafte Anfragen zu verhindern, merkt sich der Server für eine Stunde, wie oft von einer IP-Adresse und für eine Adresse ein Link angefordert wurde, jeweils nur als Prüfsumme.</li>
+      <li><strong>Versand:</strong> Die Mails verschickt der Mailserver von IONOS (siehe Abschnitt 2) als Auftragsverarbeiter. Dabei verarbeitet IONOS die Empfängeradresse für die Zustellung und protokolliert den Versand für einen begrenzten Zeitraum.</li>
+      <li><strong>Löschen:</strong> Unter „Konto &amp; Daten“ kannst du die Adresse jederzeit ändern oder entfernen. Bist du in keinem Plan mehr eingetragen und hast keinen angelegt, werden Adresse und Prüfsumme außerdem automatisch gelöscht.</li>
+    </ul>
+    <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (die von dir gewünschte Funktion, den Zugang wiederherzustellen) sowie für den Missbrauchsschutz Art. 6 Abs. 1 lit. f DSGVO.</p>
+    <p><strong>Weitere Personen eintragen:</strong> Wer eingetragen ist, kann weitere Personen eintragen, zum Beispiel die eigene Familie (Name, Bundesland und Urlaubstage). Diese Einträge bearbeitet nur, wer sie angelegt hat, und die Person, die den Plan angelegt hat. Bitte trag nur Personen ein, die damit einverstanden sind.</p>
+    <p><strong>Einladung durch die Person, die den Plan angelegt hat:</strong> Hat sie dich eingetragen, kann sie deine E-Mail-Adresse angeben. Du bekommst dann eine Mail mit deinem persönlichen Link zu diesem Plan. Gespeichert wird die Adresse wie oben verschlüsselt mit Prüfsumme, zusammen mit deinem Eintrag; in der Liste ist nur zu sehen, dass eine Einladung verschickt wurde. Die Person, die den Plan angelegt hat, kann dir den Link damit per Knopfdruck noch einmal schicken, sieht die Adresse aber nicht mehr. Wählst du im Plan bei deinem Namen „Das bin ich“ und gibst eine Adresse ein, geht der Link nur dann und nur an diese Adresse, wenn die Prüfsumme passt. Öffnest du den Link, wird sie zu deiner eigenen hinterlegten Adresse (wie oben beschrieben), sofern du noch keine hinterlegt hast. Entfernt die Person, die den Plan angelegt hat, die Adresse, deinen Eintrag oder den Plan, wird sie gelöscht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse, gemeinsam Urlaub abzustimmen); du kannst jederzeit über die oben genannte Adresse widersprechen.</p>
+
+    <h2>6. Schriftarten</h2>
+    <p>Die Schriftarten werden direkt von diesem Server geladen. Es findet keine Verbindung zu Google oder anderen Anbietern statt.</p>
+
+    <h2>7. Löschung</h2>
+    <p>Über „Mich aus dieser Liste entfernen“ löschst du deinen Eintrag in einem Plan. Mit „Mein Konto und alle Daten in allen Listen löschen“ unter „Konto &amp; Daten“ löschst du auf einmal alle deine Einträge, die Personen, die du eingetragen hast, die Pläne, die du angelegt hast, und deine E-Mail-Adresse. Die Adresse wird außerdem automatisch gelöscht, sobald du in keinem Plan mehr bist. Wer einen Plan angelegt hat, kann einzelne Personen entfernen und den Plan samt aller Einträge löschen. Pläne, die nicht mehr gebraucht werden, können außerdem nach Ablauf des geplanten Jahres entfernt werden. Auf Anfrage per E-Mail lösche ich Einträge auch direkt.</p>
+
+    <h2>8. Deine Rechte</h2>
+    <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung, auf Datenübertragbarkeit sowie das Recht, der Verarbeitung zu widersprechen. Wende dich dafür an die oben genannte E-Mail-Adresse. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Bayerischen Landesamt für Datenschutzaufsicht, Promenade 18, 91522 Ansbach.</p>
+
+    <p class="muted">Stand: November 2026</p>
+  </div>
+  <footer><a href="./">Zu VacaySync</a><a href="impressum.html">Impressum</a></footer>
+</main>
+</body>
+</html>

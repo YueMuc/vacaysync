@@ -1,0 +1,15 @@
+:root{--bg:#eef3f2;--surface:#fff;--line:#d4dfdc;--fg:#132a2e;--muted:#587074;--accent:#0e6b72}
+@media (prefers-color-scheme:dark){:root{--bg:#0c181a;--surface:#132326;--line:#273e41;--fg:#e3eeed;--muted:#90a8a8;--accent:#4cbfc2;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Atkinson Hyperlegible",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+h1,h2{font-family:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:32px;margin:18px 0 16px}
+h2{font-size:20px;margin:28px 0 8px}
+p,li{max-width:68ch}
+a{color:var(--accent)}
+.muted{color:var(--muted);font-size:14px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:18px;color:var(--fg);text-decoration:none}
+.brand b{color:var(--accent)}
+footer{margin-top:20px;display:flex;gap:16px;flex-wrap:wrap;font-size:14px}

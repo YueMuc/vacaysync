@@ -1,0 +1,5 @@
+.localdata/
+deploy.env
+.DS_Store
+*.sqlite
+.claude/
