@@ -1,0 +1,105 @@
+name: Release & Deploy
+
+# Conventional Commits (feat:, fix:, …) on main keep a release PR up to date.
+# Merging the release PR creates a GitHub release with changelog,
+# and public/ is uploaded to the web space behind vacaysync.de.
+# All credentials and the unlock-code checksums come from repository secrets only.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Upload the current state of main without a release"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: release-deploy
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    outputs:
+      release_created: ${{ steps.rp.outputs.release_created }}
+      tag_name: ${{ steps.rp.outputs.tag_name }}
+    steps:
+      - id: rp
+        uses: googleapis/release-please-action@v4
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  deploy:
+    needs: release
+    if: always() && (needs.release.outputs.release_created == 'true' || (github.event_name == 'workflow_dispatch' && inputs.deploy))
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://vacaysync.de
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.release.outputs.tag_name || github.ref }}
+
+      - name: Write version into the page
+        run: |
+          v="$(cat version.txt)"
+          sed -i "s/__VERSION__/v${v}/g" public/index.html
+
+      - name: Write unlock-code checksums from secret
+        env:
+          UNLOCK_CODE_HASHES: ${{ secrets.UNLOCK_CODE_HASHES }}
+        run: |
+          # Without this secret the upload would replace the live list with an empty one, so stop instead.
+          n="$(printf '%s\n' "$UNLOCK_CODE_HASHES" | grep -cE '^[0-9a-f]{64}$' || true)"
+          if [ "$n" -eq 0 ]; then echo "Secret UNLOCK_CODE_HASHES is missing or empty"; exit 1; fi
+          {
+            echo "<?php"
+            echo "/* Generated at deploy time from the UNLOCK_CODE_HASHES secret. */"
+            echo "return ["
+            printf '%s\n' "$UNLOCK_CODE_HASHES" | grep -E '^[0-9a-f]{64}$' | sed "s/.*/  '&',/"
+            echo "];"
+          } > public/unlock-codes.php
+          echo "$n unlock-code checksums written"
+
+      - name: Set up SSH
+        env:
+          SSH_KEY: ${{ secrets.IONOS_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.IONOS_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Upload
+        env:
+          IONOS_USER: ${{ secrets.IONOS_USER }}
+          IONOS_HOST: ${{ secrets.IONOS_HOST }}
+        run: |
+          SSH="ssh -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes -o LogLevel=ERROR"
+          # A single connection (rsync creates vacaysync/ itself). The host sometimes rejects
+          # quick successive logins, so retry up to 4 times with a pause.
+          for i in 1 2 3 4; do
+            rsync -rlz --delete --chmod=D755,F644 -e "$SSH" public/ "$IONOS_USER@$IONOS_HOST:vacaysync/" && exit 0
+            echo "Attempt $i failed, retrying in $((i*15)) s"; sleep $((i*15))
+          done
+          exit 1
+
+      - name: Check live site
+        run: |
+          sleep 3
+          curl -fsS https://vacaysync.de/api.php?a=ping | grep -q '"ok":true'
+          curl -fsS https://vacaysync.de/ | grep -q '<title>VacaySync'
+          # Link previews (Slack & co.): tags in the served HTML, image reachable without redirect
+          curl -fsS -A Slackbot https://vacaysync.de/ | grep -q 'property="og:image" content="https://vacaysync.de/og-image.png'
+          ct="$(curl -fsS -A Slackbot -o /dev/null -w '%{content_type} %{http_code} %{num_redirects}' 'https://vacaysync.de/og-image.png?v=2')"
+          echo "og-image: $ct"
+          test "$ct" = "image/png 200 0"

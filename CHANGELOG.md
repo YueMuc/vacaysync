@@ -1,29 +1,29 @@
 # Changelog
 
-## 1.16.0 (Zusammenfassung)
+## 1.16.0 (summary)
 
-Dieser Stand fasst alle bisherigen Versionen zusammen.
+This release summarizes all previous versions.
 
-### Planen
-- Plan anlegen, Link teilen, alle tragen ihre Wunschtermine ein; Konflikte werden rot.
-- Zwei Ziele: **Team** (Urlaub abwechselnd) oder **Freunde & Familie** (Urlaub zusammen), jeweils mit eigenen Regeln.
-- Feiertage und Schulferien aller 16 Bundesländer, eigene Ferien pro Plan.
-- Vorschläge für eine konfliktfreie Lage, im Freunde-Modus auch gekürzt auf die gemeinsame Zeit.
-- Jahres-Zeitleiste pro Person, Zeitraum-Picker als Pop-up (Desktop) bzw. Bottom Sheet (Handy), fest gebuchter Urlaub hervorgehoben.
-- Demo mit fertig ausgefüllter Beispiel-Liste.
+### Planning
+- Create a plan, share the link, everyone enters their preferred dates; conflicts turn red.
+- Two goals: **Team** (take turns being away) or **Friends & family** (go away together), each with its own rules.
+- Public and school holidays for all 16 German states, custom holidays per plan.
+- Suggestions for a conflict-free slot, in friends mode also shortened to the shared time.
+- Yearly timeline per person, date picker as a pop-up (desktop) or bottom sheet (mobile), booked vacations highlighted.
+- Demo with a fully filled-in example list.
 
-### Zugang und Personen
-- Jeder Browser hat einen eigenen Zugang; nur der Admin ändert Plan und Einträge anderer.
-- Persönlicher Zugang per E-Mail mit Einmal-Anmeldelink, Adressen verschlüsselt gespeichert.
-- Leute per E-Mail einladen, „Das bin ich“, Links neu schicken.
-- Eintragen als Pop-up, weitere Personen (z. B. Familie) mit eintragen.
-- E-Mail-Adresse unter „Konto & Daten“ ändern oder entfernen.
-- Löschen mit Rückfrage für Personen, Konto und Liste.
+### Access and people
+- Every browser has its own access; only the admin changes the plan and other people's entries.
+- Personal access by email with one-time sign-in links, addresses stored encrypted.
+- Invite people by email, "That's me", resend links.
+- Join via pop-up, add more people (e.g. family) along with yourself.
+- Change or remove your email address under "Account & data".
+- Deleting people, accounts and lists always asks for confirmation.
 
-### Grenzen
-- Höchstens 15 Personen pro Liste und 3 eigene Listen pro E-Mail-Adresse.
-- Freischalt-Code pro Konto für mehr und größere Listen.
+### Limits
+- At most 15 people per list and 3 own lists per email address.
+- Unlock code per account for more and larger lists.
 
-### Sonstiges
-- Oberfläche und Mails auf Deutsch und Englisch, mit Umschalter DE/EN.
-- HTML-Mails, Vorschau mit Bild für Slack & Co. (Open Graph).
+### Other
+- UI and emails in German and English, with a DE/EN switch.
+- HTML emails, link preview image for Slack & co. (Open Graph).
