@@ -1,5 +1,5 @@
 <?php
-/* Freischalt-Codes: nur SHA-256-Prüfsummen (16 Zeichen ohne „VS-“ und Striche). Die Codes selbst liegen nie im Repo.
-   In dieser öffentlichen Fassung ist die Liste leer. Eigene Codes: Prüfsummen hier eintragen. Direkt aufgerufen gibt die Datei nichts aus. */
+/* Unlock codes: SHA-256 checksums only (16 characters without "VS-" and dashes). The codes themselves never go into the repo.
+   Empty in the repository; the deploy writes the live list from the UNLOCK_CODE_HASHES secret. Prints nothing when requested directly. */
 return [
 ];
